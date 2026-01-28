@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оплата через СБП — ОЗОН БАНК</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f7f9;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 20px;
+      text-align: center;
+      margin: 0 0 20px 0;
+    }
+    .field {
+      margin-bottom: 18px;
+    }
+    .label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+    .value {
+      font-size: 18px;
+      font-weight: bold;
+      background: #f1f3f5;
+      padding: 12px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #0066ff;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:active {
+      background: #004ecc;
+    }
+    .recipient {
+      font-size: 17px;
+      font-weight: bold;
+    }
+    .info {
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #444;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+
+    textarea {
+      position: absolute;
+      left: -9999px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>Оплата через СБП</h1>
+
+    <div class="field">
+      <div class="label">Номер карты</div>
+      <div class="value" id="card">2204320355046329</div>
+      <button onclick="copyText('card')">Скопировать номер карты</button>
+    </div>
+
+    <div class="field">
+      <div class="label">Телефон для перевода</div>
+      <div class="value" id="phone">+79186688712</div>
+      <button onclick="copyText('phone')">Скопировать телефон</button>
+    </div>
+
+    <div class="field">
+      <div class="label">Получатель (атаман)</div>
+      <div class="value recipient">Сергей Александрович Железняк</div>
+    </div>
+
+    <div class="info">
+      <p><strong>Инструкция:</strong></p>
+      <p>
+        1. Нажмите <b>«Скопировать»</b> номер карты или телефон.<br>
+        2. Зайдите в приложение своего банка.<br>
+        3. Выберите <b>Перевод по СБП</b>.<br>
+        4. В списке банков выберите <b>ОЗОН БАНК</b>.<br>
+        5. Проверьте получателя: <b>Сергей Александрович Железняк</b>.<br>
+        6. Завершите перевод.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast" class="toast">Скопировано</div>
+<textarea id="hiddenInput"></textarea>
+
+<script>
+  function copyText(id) {
+    const text = document.getElementById(id).innerText;
+    const input = document.getElementById("hiddenInput");
+    input.value = text;
+    input.select();
+    input.setSelectionRange(0, 99999);
+    document.execCommand("copy");
+    showToast();
+  }
+
+  function showToast() {
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>
