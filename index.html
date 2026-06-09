@@ -1,3 +1,5 @@
+Скопируй этот файл целиком в `index.html`.
+
 ```html
 <!DOCTYPE html>
 <html lang="ru">
@@ -7,6 +9,8 @@
 
 <title>Цифровой помощник</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -26,9 +30,9 @@ body{
     overflow:hidden;
     color:#fff;
     background:
-        radial-gradient(circle at 15% 15%,rgba(139,92,246,.25),transparent 30%),
-        radial-gradient(circle at 85% 80%,rgba(37,99,235,.22),transparent 35%),
-        linear-gradient(135deg,#08111F,#0F172A);
+        radial-gradient(circle at 15% 15%,rgba(139,92,246,.30),transparent 35%),
+        radial-gradient(circle at 85% 85%,rgba(37,99,235,.25),transparent 35%),
+        linear-gradient(135deg,#07111f,#0f172a);
 }
 
 .container{
@@ -38,14 +42,14 @@ body{
 
 .logo{
     width:220px;
-    margin-bottom:25px;
-    user-select:none;
+    margin-bottom:30px;
 }
 
 .subtitle{
     font-size:22px;
-    color:#AEB9CA;
+    color:#B6C2D2;
     margin-bottom:55px;
+    font-weight:500;
 }
 
 .cards{
@@ -55,16 +59,16 @@ body{
 
 .card{
     flex:1;
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(20px);
-    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.07);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.10);
     border-radius:28px;
     padding:42px;
-    transition:.35s;
+    transition:.35s ease;
 }
 
 .card:hover{
-    transform:translateY(-8px) scale(1.02);
+    transform:translateY(-10px);
 }
 
 .seller:hover{
@@ -76,19 +80,20 @@ body{
 }
 
 .icon{
-    font-size:60px;
-    margin-bottom:20px;
+    font-size:58px;
+    margin-bottom:18px;
 }
 
 .card h2{
-    font-size:34px;
+    font-size:38px;
     margin-bottom:12px;
+    font-weight:800;
 }
 
 .desc{
-    color:#B6C2D2;
+    color:#AEB9CA;
     line-height:1.6;
-    margin-bottom:30px;
+    margin-bottom:28px;
 }
 
 ul{
@@ -98,9 +103,9 @@ ul{
 }
 
 li{
-    margin:12px 0;
-    font-size:17px;
+    margin:13px 0;
     color:#E8EDF6;
+    font-size:17px;
 }
 
 li::before{
@@ -113,7 +118,8 @@ li::before{
     display:flex;
     justify-content:center;
     align-items:center;
-    height:58px;
+    width:100%;
+    height:60px;
     border-radius:16px;
     text-decoration:none;
     color:#fff;
@@ -161,7 +167,7 @@ body{
 }
 
 .card h2{
-    font-size:28px;
+    font-size:30px;
 }
 
 }
@@ -169,6 +175,7 @@ body{
 </style>
 
 </head>
+
 <body>
 
 <div class="container">
@@ -188,7 +195,7 @@ body{
             <h2>Селлер Стат</h2>
 
             <div class="desc">
-                Полная финансовая аналитика бизнеса на Wildberries.
+                Полная финансовая аналитика бизнеса на Wildberries
             </div>
 
             <ul>
@@ -199,8 +206,8 @@ body{
                 <li>Финансовые отчёты</li>
             </ul>
 
-            <a href="https://vk.cc/cYBGjD" target="_blank" class="button">
-                Открыть Селлер Стат →
+            <a class="button" href="https://vk.cc/cYBGjD" target="_blank">
+                🎁 Забрать пробный период
             </a>
 
         </div>
@@ -212,7 +219,7 @@ body{
             <h2>Лайт Стат</h2>
 
             <div class="desc">
-                Быстрая оцифровка основных показателей бизнеса.
+                Быстрая оцифровка основных показателей бизнеса
             </div>
 
             <ul>
@@ -223,8 +230,8 @@ body{
                 <li>Быстрые отчёты</li>
             </ul>
 
-            <a href="https://vk.cc/cW8U3L" target="_blank" class="button">
-                Открыть Лайт Стат →
+            <a class="button" href="https://vk.cc/cW8U3L" target="_blank">
+                🎁 Забрать пробный период
             </a>
 
         </div>
